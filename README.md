@@ -1,3 +1,5 @@
+
+
 # GPIOLibrary
 
 ![pypi-badge](https://img.shields.io/pypi/v/robotframework-gpio)
@@ -58,7 +60,7 @@ LED Should Off
     Set Output Pin                  ${LED_PIN}
     Set Pin Low                     ${LED_PIN}
     ${pin_status}=                  Get Pin Status      ${LED_PIN}
-    Should Be Equal As Integers     ${pin_status}       1
+    Should Be Equal As Integers     ${pin_status}       0
  
 *** Keywords ***
 
@@ -68,12 +70,12 @@ Begin GPIO Test
 ```
 
 
-### Remote Library Usage
+### Remote Library Usage
 
 First install robotframework/PythonRemoteServer to Raspberry Pi;
 
 ```
-pip install robotremoteserver
+pip install robot-remoteserver
 ```
 
 
@@ -83,7 +85,7 @@ Then, start remote library server with following commands;
 from robotremoteserver import RobotRemoteServer
 from GPIOLibrary import GPIOLibrary
 
-RobotRemoteServer(GPIOLibrary(), host='0.0.0.0')
+RobotRemoteServer(GPIOLibrary(), host='0.0.0.0', port=8270)
 ```
 
 Finally, you can execute the robot file below from any machine within the same network of Raspberry Pi.
